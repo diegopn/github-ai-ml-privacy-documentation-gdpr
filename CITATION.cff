@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it using the metadata in this file."
+title: "Experimento de documentação de privacidade em repositórios de IA/ML"
+authors:
+  - family-names: "Nascimento"
+    given-names: "Diego Pereira do"
+    email: "diego@teologico.club"
+    orcid: "https://orcid.org/0009-0008-6487-9890"
+    website: "https://diegopn.github.io/"
+abstract: "Projeto em R e Quarto para coleta histórica, classificação de documentação de privacidade e análise de evidências em repositórios públicos de IA/ML."
+type: software
+license: "MIT"
+repository-code: "https://github.com/diegopn/github-ai-ml-privacy-documentation-gdpr"
