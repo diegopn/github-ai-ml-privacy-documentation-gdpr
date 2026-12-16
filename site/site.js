@@ -74,16 +74,27 @@
     }).format(numeric);
   }
 
+  function superscript(value) {
+    const digits = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+    return String(value).split("").map((character) => digits[character] || character).join("");
+  }
+
   function formatP(value, language) {
     const numeric = Number(value);
     if (!Number.isFinite(numeric)) return "—";
+    const locale = language || currentLanguage();
     if (numeric > 0 && numeric < 0.001) {
-      return new Intl.NumberFormat(language || currentLanguage(), {
-        notation: "scientific",
-        maximumSignificantDigits: 3
-      }).format(numeric);
+      const exponent = Math.floor(Math.log10(numeric));
+      const mantissa = numeric / Math.pow(10, exponent);
+      const formattedMantissa = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(mantissa);
+      return locale === "pt-BR"
+        ? formattedMantissa + " × 10" + superscript(exponent)
+        : formattedMantissa + " × 10^" + exponent;
     }
-    return new Intl.NumberFormat(language || currentLanguage(), {
+    return new Intl.NumberFormat(locale, {
       minimumFractionDigits: 6,
       maximumFractionDigits: 6
     }).format(numeric);
@@ -93,16 +104,22 @@
     if (!value) return "—";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return String(value);
-    return new Intl.DateTimeFormat(language || currentLanguage(), {
+    const parts = new Intl.DateTimeFormat(language || currentLanguage(), {
       day: "numeric",
       month: "short",
       year: "numeric",
       timeZone: "UTC"
-    }).format(date);
+    }).formatToParts(date);
+    const part = (type) => parts.find((item) => item.type === type)?.value || "";
+    return language === "en-US"
+      ? part("month") + " " + part("day") + ", " + part("year")
+      : part("day") + " " + part("month") + " " + part("year");
   }
 
   function renderTemplate(key, copy, language) {
     const d = data();
+    const preD1 = Number(d.pre_d1) || 0;
+    const losses = Number(d.losses) || 0;
     const values = {
       topics: formatNumber(d.topic_count, 0, language),
       manifestUrl: d.selection_audit_url || "",
@@ -113,7 +130,7 @@
       alpha: formatNumber(d.alpha, 2, language),
       selected: formatNumber(d.selected_repositories, 0, language),
       excluded: formatNumber(d.excluded_repositories, 0, language),
-      preD1: formatNumber(d.pre_d1, 0, language),
+      preD1: formatNumber(preD1, 0, language),
       postD1: formatNumber(d.post_d1, 0, language),
       preProportion: formatPercent(d.pre_proportion, language),
       postProportion: formatPercent(d.post_proportion, language),
@@ -128,6 +145,9 @@
       increased: formatNumber(d.increased, 0, language),
       decreased: formatNumber(d.decreased, 0, language),
       unchanged: formatNumber(d.unchanged, 0, language),
+      gains: formatNumber(d.gains, 0, language),
+      losses: formatNumber(d.losses, 0, language),
+      bothD1: formatNumber(Math.max(0, preD1 - losses), 0, language),
       mcnemar: formatP(d.mcnemar_p, language),
       wilcoxon: formatP(d.wilcoxon_p, language)
     };
@@ -136,6 +156,99 @@
     }
     const template = copy.templates[key] || copy[key] || "";
     return template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name) => values[name] ?? match);
+  }
+
+  function setBarWidth(bar, value, maximum) {
+    if (!bar) return;
+    const ratio = maximum > 0 ? Math.max(0, Math.min(1, Number(value) / maximum)) : 0;
+    bar.style.setProperty("--bar-width", String(ratio * 100) + "%");
+  }
+
+  function readCriteriaRows() {
+    const d = data();
+    if (Array.isArray(d.criteria) && d.criteria.length) return d.criteria;
+
+    return [...document.querySelectorAll("[data-criteria-table] tbody tr")].map((row) => ({
+      code: row.cells[0]?.textContent.trim() || "",
+      pre: Number(row.cells[1]?.textContent.trim()),
+      post: Number(row.cells[2]?.textContent.trim())
+    })).filter((row) => row.code && Number.isFinite(row.pre) && Number.isFinite(row.post));
+  }
+
+  function renderCriteriaChart(copy, language) {
+    const container = document.querySelector("[data-chart-criteria]");
+    if (!container) return;
+
+    const criteria = readCriteriaRows();
+    const labels = copy.criteriaNames || {};
+    const maximum = Math.max(1, ...criteria.flatMap((item) => [Number(item.pre) || 0, Number(item.post) || 0]));
+    const preDate = formatDate(data().pre_until, language);
+    const postDate = formatDate(data().post_until, language);
+    container.replaceChildren();
+
+    criteria.forEach((item) => {
+      const code = String(item.code || "").trim().toUpperCase();
+      const pre = Number(item.pre) || 0;
+      const post = Number(item.post) || 0;
+      const labelText = labels[code] || code;
+
+      const row = document.createElement("div");
+      row.className = "research-criteria-row";
+      row.setAttribute("role", "listitem");
+      row.setAttribute("aria-label", labelText + ": " + formatNumber(pre, 0, language) + " " + preDate + "; " + formatNumber(post, 0, language) + " " + postDate);
+
+      const label = document.createElement("span");
+      label.className = "research-criterion-label";
+      label.textContent = labelText;
+
+      const bars = document.createElement("span");
+      bars.className = "research-criterion-bars";
+      bars.setAttribute("aria-hidden", "true");
+
+      const preBar = document.createElement("i");
+      preBar.className = "research-bar research-bar--pre";
+      setBarWidth(preBar, pre, maximum);
+
+      const postBar = document.createElement("i");
+      postBar.className = "research-bar research-bar--post";
+      setBarWidth(postBar, post, maximum);
+
+      const values = document.createElement("span");
+      values.className = "research-criterion-values";
+      values.textContent = formatNumber(pre, 0, language) + " / " + formatNumber(post, 0, language);
+
+      bars.append(preBar, postBar);
+      row.append(label, bars, values);
+      container.append(row);
+    });
+  }
+
+  function renderCharts(copy, language) {
+    const d = data();
+    const pairs = Number(d.complete_pairs) || 0;
+    const preD1 = Number(d.pre_d1) || 0;
+    const postD1 = Number(d.post_d1) || 0;
+    const unchanged = Number(d.unchanged) || 0;
+    const increased = Number(d.increased) || 0;
+    const decreased = Number(d.decreased) || 0;
+
+    const d1Maximum = Math.max(preD1, postD1);
+    setBarWidth(document.querySelector('[data-chart-bar="d1-pre"]'), preD1, d1Maximum);
+    setBarWidth(document.querySelector('[data-chart-bar="d1-post"]'), postD1, d1Maximum);
+
+    const scoreMaximum = Math.max(unchanged, increased, decreased);
+    setBarWidth(document.querySelector('[data-chart-bar="score-unchanged"]'), unchanged, scoreMaximum);
+    setBarWidth(document.querySelector('[data-chart-bar="score-increased"]'), increased, scoreMaximum);
+    setBarWidth(document.querySelector('[data-chart-bar="score-decreased"]'), decreased, scoreMaximum);
+
+    document.querySelectorAll("[data-score-value]").forEach((element) => {
+      const key = element.dataset.scoreValue;
+      const count = key === "unchanged" ? unchanged : key === "increased" ? increased : decreased;
+      const share = pairs > 0 ? count / pairs : 0;
+      element.textContent = formatNumber(count, 0, language) + " · " + formatPercent(share, language);
+    });
+
+    renderCriteriaChart(copy, language);
   }
 
   function applyCopy(copy, language) {
@@ -172,7 +285,7 @@
     const navCopy = {
       inicio: "navHome",
       pergunta: "navQuestion",
-      metodologia: "navMethodology",
+      metodo: "navMethodology",
       resultados: "navResults",
       limites: "navLimits",
       "dados-e-reproducao": "navDataReproduction",
@@ -228,6 +341,8 @@
       const label = controls.querySelector("[data-control-label='language']");
       if (label) label.textContent = copy.languageLabel;
     }
+
+    renderCharts(copy, language);
   }
 
   function themeLabel(preference, copy) {

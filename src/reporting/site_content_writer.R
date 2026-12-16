@@ -35,7 +35,7 @@ SiteContentWriter <- R6::R6Class(
       if (nrow(analyzed_sample) != stats$complete_pairs) {
         stop("A amostra final analisada não corresponde ao resultado estatístico.", call. = FALSE)
       }
-      values <- c(private$metric_values(stats, topics, audit_available),
+      values <- c(private$metric_values(stats, topics, audit_available, paths),
         private$table_values(paths, analyzed_sample), private$manifest_values(audit_available), private$configuration_values(stats))
       template <- readLines(file.path(private$config$root(), "site", "index-template.md"), warn = FALSE)
       for (name in names(values)) {
@@ -85,19 +85,29 @@ SiteContentWriter <- R6::R6Class(
       formatC(value, format = "f", digits = 6L, decimal.mark = ",", big.mark = ".")
     },
     format_score = function(value) formatC(as.numeric(value), format = "f", digits = 3L, decimal.mark = ","),
-    metric_values = function(stats, topics, audit_available) {
+    metric_values = function(stats, topics, audit_available, paths) {
       selection <- private$config$selection_settings()
       r1 <- stats$rq1_mcnemar
       r2 <- stats$rq2_wilcoxon
       w <- r2$wilcoxon_signed_rank_exact
+      criteria <- utils::read.csv(file.path(paths$tables, "criterion_frequencies.csv"), check.names = FALSE)
+      criteria_data <- lapply(seq_len(nrow(criteria)), function(index) {
+        list(
+          code = as.character(criteria$criterion[[index]]),
+          pre = as.integer(criteria$pre[[index]]),
+          post = as.integer(criteria$post[[index]])
+        )
+      })
       site_data <- list(
         topic_count = length(topics), complete_pairs = as.integer(stats$complete_pairs),
         selected_repositories = as.integer(stats$total_input_rows), excluded_repositories = as.integer(stats$incomplete_pairs),
         pre_d1 = as.integer(r1$pre_ones), post_d1 = as.integer(r1$post_ones),
+        gains = as.integer(r1$pre0_post1_c), losses = as.integer(r1$pre1_post0_b),
         pre_proportion = as.numeric(r1$pre_proportion), post_proportion = as.numeric(r1$post_proportion),
         pre_score = as.numeric(r2$pre_mean), post_score = as.numeric(r2$post_mean),
         pre_median = as.numeric(r2$pre_median), post_median = as.numeric(r2$post_median),
         increased = as.integer(r2$increased), decreased = as.integer(r2$decreased), unchanged = as.integer(r2$unchanged),
+        criteria = criteria_data,
         mcnemar_p = as.numeric(r1$exact_mcnemar_p_two_sided), wilcoxon_p = as.numeric(w$p_two_sided_exact),
         selection_audit_available = audit_available,
         selection_audit_url = private$artifact_url(private$store$audit_path()),

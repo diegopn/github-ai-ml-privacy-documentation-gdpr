@@ -23,4 +23,8 @@ _site/
 Thumbs.db
 Rplots.pdf
 
+# Local rendering cache and generated design source; the site asset lives in site/.
+/.render-library/
+/generated_images/
+
 /.quarto/
