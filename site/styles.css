@@ -190,7 +190,35 @@ main.content.column-page-left {
 }
 
 #quarto-header .navbar-brand {
-  padding: 8px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+}
+
+#quarto-header .navbar-brand img {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.research-brand-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.research-brand-name {
+  font: 500 16px/1.2 var(--display);
+  white-space: nowrap;
+}
+
+.research-brand-role {
+  color: var(--muted);
+  font: 650 9px/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 #quarto-header .navbar-brand::before,

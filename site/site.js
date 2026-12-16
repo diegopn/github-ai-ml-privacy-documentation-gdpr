@@ -274,13 +274,7 @@
       if (value) element.setAttribute("aria-label", value);
     });
 
-    document.documentElement.style.setProperty("--brand-tagline", JSON.stringify(copy.brandTagline));
-    const brand = document.querySelector("#quarto-header .navbar-brand");
-    if (brand) {
-      brand.textContent = copy.brandTitle;
-      brand.href = "#inicio";
-      brand.setAttribute("aria-label", copy.brandTitle);
-    }
+    renderBrand(copy.brandTitle);
 
     const navCopy = {
       inicio: "navHome",
@@ -405,9 +399,30 @@
     });
   }
 
-  async function init() {
+  function renderBrand(subtitle) {
     const brand = document.querySelector("#quarto-header .navbar-brand");
-    if (brand) brand.href = "#inicio";
+    if (!brand) return;
+    const image = document.createElement("img");
+    image.src = new URL("site/diego-brand.webp", document.baseURI).href;
+    image.alt = "";
+    image.width = 48;
+    image.height = 48;
+    const copy = document.createElement("span");
+    copy.className = "research-brand-copy";
+    const name = document.createElement("span");
+    name.className = "research-brand-name";
+    name.textContent = "Diego Pereira do Nascimento";
+    const role = document.createElement("span");
+    role.className = "research-brand-role";
+    role.textContent = subtitle;
+    copy.append(name, role);
+    brand.replaceChildren(image, copy);
+    brand.href = "#inicio";
+    brand.setAttribute("aria-label", name.textContent + " · " + subtitle);
+  }
+
+  async function init() {
+    renderBrand("Pesquisa sobre privacidade em IA/ML");
     addControls();
     try {
       await applyLanguage(preferredLanguage(), false);
