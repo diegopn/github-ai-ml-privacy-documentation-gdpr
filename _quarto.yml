@@ -24,7 +24,7 @@ website:
         text: Início
       - href: "index.qmd#pergunta"
         text: Pergunta
-      - href: "index.qmd#metodologia"
+      - href: "index.qmd#metodo"
         text: Metodologia
       - href: "index.qmd#resultados"
         text: Resultados
@@ -45,7 +45,7 @@ website:
 format:
   html:
     lang: pt-BR
-    body-classes: page-shell
+    body-classes: page-shell research-case
     theme: cosmo
     css: site/styles.css
     toc: false
@@ -55,6 +55,7 @@ format:
     include-in-header: site/theme-init.html
 
 resources:
+  - README.md
   - inputs
   - outputs
   - site
