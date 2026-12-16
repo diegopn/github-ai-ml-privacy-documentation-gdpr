@@ -6,6 +6,7 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
 
 {{site_data}}
 
+```{=html}
 <section id="inicio" class="research-case-hero">
   <div class="container research-case-hero-grid">
     <div class="research-case-copy">
@@ -381,3 +382,4 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
 </section>
 
 <script src="site/site.js"></script>
+```
