@@ -77,10 +77,10 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
       </article>
     </div>
 
-    <aside class="research-case-note research-case-note--caution">
+    <div class="research-case-note research-case-note--caution">
       <strong data-i18n="twoSidedNoteTitle">Testes bicaudais</strong>
       <p data-i18n="twoSidedNote">Os dois testes consideram tanto aumento quanto redução.</p>
-    </aside>
+    </div>
   </div>
 </section>
 
@@ -122,10 +122,10 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
       <span data-i18n-template="sample-analyzed">{pairs} pares analisados</span>
     </div>
 
-    <aside class="research-case-note">
+    <div class="research-case-note">
       <strong data-i18n="completePairsWhyTitle">Por que pares completos?</strong>
       <p data-i18n="completePairsWhyText">Sem os dois snapshots íntegros, não é possível observar a mudança daquele mesmo projeto. Por isso, o par incompleto não entra nos testes pareados.</p>
-    </aside>
+    </div>
 
     <details class="method-details-disclosure">
       <summary data-i18n="methodDetailsSummary">Detalhes do protocolo e da análise</summary>

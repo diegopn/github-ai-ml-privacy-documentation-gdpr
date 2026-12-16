@@ -21,7 +21,7 @@
   --nav-ink: #111111;
   --footer-bg: #171827;
   --footer-ink: #f8f6ff;
-  --max: 1360px;
+  --max: 1300px;
   --nav-height: 78px;
   --gutter: 20px;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -316,7 +316,9 @@ html[data-theme="dark"] #quarto-header .navbar-toggler-icon {
 
 .container {
   width: min(var(--max), calc(100% - 40px));
+  max-width: var(--max);
   margin-inline: auto;
+  padding-inline: 0;
 }
 
 .research-case-hero {
@@ -330,7 +332,6 @@ html[data-theme="dark"] #quarto-header .navbar-toggler-icon {
   grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
   gap: clamp(28px, 5vw, 76px);
   align-items: center;
-  max-width: 1280px;
 }
 
 .research-case-copy {
@@ -415,7 +416,6 @@ html[data-theme="dark"] .research-case-art {
 .research-case-facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 1280px;
   margin: clamp(28px, 4vw, 48px) auto 0;
   padding: 0;
   border-block: 1px solid var(--line);
@@ -463,10 +463,6 @@ html[data-theme="dark"] .research-case-art {
 
 .catalog-section--soft {
   background: var(--page-alt);
-}
-
-.research-case-reading {
-  max-width: 1160px;
 }
 
 .research-section-heading {
@@ -583,6 +579,9 @@ html[data-theme="dark"] .research-case-art {
 
 .research-case-note {
   display: grid;
+  width: 100%;
+  min-width: 0;
+  float: none;
   grid-template-columns: minmax(130px, 0.35fr) minmax(0, 1fr);
   gap: 14px 24px;
   margin-top: 24px;
@@ -990,12 +989,18 @@ html[data-theme="dark"] .research-case-art {
 }
 
 .result-table-grid,
-.data-grid,
-.source-grid {
+.data-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   padding-bottom: 18px;
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .result-table-card,
@@ -1047,6 +1052,36 @@ html[data-theme="dark"] .research-case-art {
   color: var(--ink);
   background: var(--page-alt);
   font-weight: 700;
+}
+
+/* Keep Quarto and Bootstrap table cells consistent with the active theme. */
+.result-table-card table,
+.topic-coverage table {
+  --bs-table-bg: var(--card);
+  --bs-table-color: var(--body);
+  --bs-table-accent-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--body);
+  background: var(--card);
+  caption-side: top;
+}
+
+.result-table-card table > :not(caption) > tr > *,
+.topic-coverage table > :not(caption) > tr > * {
+  color: var(--body);
+  background-color: var(--card);
+  box-shadow: none;
+}
+
+.result-table-card table > thead > tr > *,
+.topic-coverage table > thead > tr > * {
+  color: var(--ink);
+  background-color: var(--page-alt);
+}
+
+.result-table-card table > tbody > tr:nth-child(even) > *,
+.topic-coverage table > tbody > tr:nth-child(even) > * {
+  background-color: var(--page);
 }
 
 .result-table-card p,
@@ -1169,7 +1204,8 @@ html[data-theme="dark"] .research-case-art {
 }
 
 .source-content {
-  max-width: 88ch;
+  width: 100%;
+  max-width: none;
   color: var(--body);
   font-size: 13px;
   line-height: 1.6;
