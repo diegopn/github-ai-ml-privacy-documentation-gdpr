@@ -209,6 +209,10 @@ main.content.column-page-left {
   margin-left: 0 !important;
 }
 
+#quarto-header .navbar-nav:has(.bi-github) {
+  margin-left: clamp(24px, 2.5vw, 40px) !important;
+}
+
 #quarto-header .nav-link {
   position: relative;
   padding: 11px 0 !important;
@@ -1296,6 +1300,10 @@ html[data-theme="dark"] .research-case-art {
   #quarto-header .navbar-brand {
     max-width: 235px;
     font-size: 11px;
+  }
+
+  #quarto-header .navbar-nav:has(.bi-github) {
+    margin-left: 0 !important;
   }
 
   #quarto-header .navbar-nav {
