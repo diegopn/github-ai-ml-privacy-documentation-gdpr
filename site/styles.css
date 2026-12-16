@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:wght@300;400;500;600;700&display=swap");
 
 :root {
   color-scheme: light;
@@ -394,12 +394,12 @@ html[data-theme="dark"] .site-controls button.is-active {
 .research-case-copy h1 {
   max-width: none;
   margin: 0 0 15px;
-  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  font-size: clamp(2rem, 3.35vw, 3.05rem);
   line-height: 1.08;
 }
 
 .research-case-copy .hero-subtitle {
-  font-weight: 400;
+  font-weight: 300;
 }
 
 .research-case-copy .lead {
@@ -754,6 +754,72 @@ html[data-theme="dark"] .research-case-art {
   font-weight: 700;
 }
 
+.method-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.method-figure {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--page-alt);
+}
+
+.method-figure-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 210px;
+}
+
+.diagram-box {
+  fill: var(--card);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.diagram-lines,
+.diagram-icon {
+  stroke: var(--accent);
+}
+
+.diagram-dot {
+  fill: var(--accent);
+}
+
+.diagram-text {
+  fill: var(--ink);
+  font-family: var(--sans);
+}
+
+.method-figure figcaption {
+  color: var(--body);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.method-figure-label {
+  display: block;
+  color: var(--accent-deep);
+  text-align: center;
+}
+
+.method-figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.method-figure-pair small {
+  display: block;
+  color: var(--muted);
+}
+
 .method-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -787,89 +853,6 @@ html[data-theme="dark"] .research-case-art {
 .method-card ol {
   margin: 8px 0 12px;
   padding-left: 19px;
-}
-
-.method-design-visual,
-.method-stat-visual {
-  margin: 16px 0 10px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  background: var(--page-alt);
-}
-
-.method-repository {
-  position: relative;
-  width: fit-content;
-  margin: 0 auto 19px;
-  padding: 5px 12px;
-  border: 1px solid var(--accent);
-  color: var(--accent-deep);
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.method-repository::after {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  height: 20px;
-  border-left: 1px solid var(--accent);
-  content: "";
-}
-
-.method-snapshots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  border-top: 1px solid var(--accent);
-}
-
-.method-snapshots > div {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  gap: 4px;
-  padding: 10px 4px 5px;
-  text-align: center;
-  font-size: 12px;
-}
-
-.method-snapshots small {
-  color: var(--muted);
-  font-size: 10px;
-}
-
-.method-document {
-  display: block;
-  width: 24px;
-  height: 30px;
-  margin-bottom: 3px;
-  border: 1px solid var(--accent);
-  background: repeating-linear-gradient(to bottom, transparent 0 4px, var(--accent) 4px 5px, transparent 5px 7px);
-  background-clip: content-box;
-  padding: 5px;
-}
-
-.method-stat-visual {
-  display: grid;
-  gap: 8px;
-}
-
-.method-stat-visual > div {
-  display: grid;
-  grid-template-columns: minmax(70px, 1fr) minmax(38px, .65fr) auto minmax(75px, 1fr);
-  align-items: center;
-  gap: 6px;
-  color: var(--body);
-  font-size: 12px;
-}
-
-.method-stat-visual b {
-  padding: 5px 7px;
-  border: 1px solid var(--accent);
-  color: var(--accent-deep);
-  text-align: center;
 }
 
 .bibliography {
@@ -1492,7 +1475,7 @@ html[data-theme="dark"] .research-case-art {
 
   .research-case-copy h1 {
     max-width: none;
-    font-size: clamp(2rem, 7.5vw, 2.5rem);
+    font-size: clamp(1.9rem, 7vw, 2.3rem);
   }
 
   .research-case-art {
@@ -1534,6 +1517,10 @@ html[data-theme="dark"] .research-case-art {
   .research-case-explainer--three > div:last-child,
   .research-limit-grid > div:last-child {
     border-bottom: 0;
+  }
+
+  .method-visual-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .research-case-flow {
