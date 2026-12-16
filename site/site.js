@@ -257,7 +257,17 @@
 
     document.querySelectorAll("[data-i18n]").forEach((element) => {
       const value = copy[element.dataset.i18n];
-      if (value) element.innerHTML = value;
+      if (element.dataset.i18n === "heroTitle" && value) {
+        const separator = value.indexOf(":");
+        if (separator >= 0) {
+          const subtitle = document.createElement("span");
+          subtitle.className = "hero-subtitle";
+          subtitle.textContent = value.slice(separator + 1).trim();
+          element.replaceChildren(document.createTextNode(value.slice(0, separator + 1) + " "), subtitle);
+        } else {
+          element.textContent = value;
+        }
+      } else if (value) element.innerHTML = value;
     });
 
     document.querySelectorAll("[data-i18n-template]").forEach((element) => {
