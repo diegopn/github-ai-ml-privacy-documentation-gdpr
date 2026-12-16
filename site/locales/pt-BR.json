@@ -297,5 +297,10 @@
   "resultsDetailsSummary": "Ver tabelas estatísticas, transições e tópicos da amostra",
   "publishedStudyLink": "Abrir a publicação do estudo",
   "ongoingResearchLink": "Ver a pesquisa em andamento",
-  "sampleFlowTitle": "DA SELEÇÃO À ANÁLISE"
+  "sampleFlowTitle": "DA SELEÇÃO À ANÁLISE",
+  "bibliographyHeading": "Referências bibliográficas",
+  "designVisualRepository": "Mesmo repositório",
+  "designVisualPre": "Snapshot pré-GDPR",
+  "designVisualPost": "Snapshot pós-GDPR",
+  "statisticsVisualCaption": "Cada teste compara os valores dos mesmos repositórios nos dois períodos."
 }

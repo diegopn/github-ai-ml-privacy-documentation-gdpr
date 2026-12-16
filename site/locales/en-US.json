@@ -297,5 +297,10 @@
   "resultsDetailsSummary": "Show statistical tables, transitions, and sample topics",
   "publishedStudyLink": "Open the published study",
   "ongoingResearchLink": "View the ongoing research",
-  "sampleFlowTitle": "FROM SELECTION TO ANALYSIS"
+  "sampleFlowTitle": "FROM SELECTION TO ANALYSIS",
+  "bibliographyHeading": "Bibliographic references",
+  "designVisualRepository": "Same repository",
+  "designVisualPre": "Pre-GDPR snapshot",
+  "designVisualPost": "Post-GDPR snapshot",
+  "statisticsVisualCaption": "Each test compares values for the same repositories across both periods."
 }

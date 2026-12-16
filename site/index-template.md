@@ -11,7 +11,7 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
   <div class="container research-case-hero-grid">
     <div class="research-case-copy">
       <p class="section-index" data-i18n="heroEyebrow">PESQUISA · ESTUDO CONCLUÍDO</p>
-      <h1 data-i18n="heroTitle">Documentação de Privacidade em Projetos Open Source de IA/ML no GitHub: Comparação Antes e Após o Início da Aplicação da GDPR</h1>
+      <h1 data-i18n="heroTitle">Documentação de Privacidade em Projetos Open Source de IA/ML no GitHub: <span class="hero-subtitle">Comparação Antes e Após o Início da Aplicação da GDPR</span></h1>
       <p class="lead" data-i18n="heroDescription">Comparei a documentação pública dos mesmos projetos em dois snapshots históricos. A pergunta é o que ficou registrado nos arquivos versionados, não se o software aplicava essas práticas.</p>
       <p class="research-case-status research-case-status--published">
         <span class="research-status-dot" aria-hidden="true"></span>
@@ -133,6 +133,13 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
         <article class="method-card">
           <h3 data-i18n="design">Desenho</h3>
           <p data-i18n-template="design-text">O estudo compara os mesmos repositórios em dois snapshots históricos: até {preDate} e até {postDate}. A unidade de análise é o repositório público de IA/ML.</p>
+          <div class="method-design-visual">
+            <div class="method-repository" data-i18n="designVisualRepository">Mesmo repositório</div>
+            <div class="method-snapshots">
+              <div><span class="method-document" aria-hidden="true"></span><strong data-i18n="designVisualPre">Snapshot pré-GDPR</strong><small data-i18n-template="chart-pre-label">Até {preDate}</small></div>
+              <div><span class="method-document" aria-hidden="true"></span><strong data-i18n="designVisualPost">Snapshot pós-GDPR</strong><small data-i18n-template="chart-post-label">Até {postDate}</small></div>
+            </div>
+          </div>
         </article>
         <article class="method-card">
           <h3 data-i18n="sampleSelection">Seleção da amostra</h3>
@@ -150,6 +157,11 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
           <h3 data-i18n="statistics">Estatística</h3>
           <p data-i18n-template="statistics-text">McNemar exato para D1 e Wilcoxon pareado exato para o PDE Score, com α={alpha}.</p>
           <p class="method-footnote" data-i18n="statisticsDetail">O teste de Wilcoxon exclui diferenças zero e usa postos médios em empates. Os testes são bicaudais.</p>
+          <div class="method-stat-visual">
+            <div><strong>D1</strong><span>0 / 1</span><span aria-hidden="true">→</span><b>McNemar</b></div>
+            <div><strong>PDE Score</strong><span>0–7</span><span aria-hidden="true">→</span><b>Wilcoxon</b></div>
+          </div>
+          <p class="method-footnote" data-i18n="statisticsVisualCaption">Cada teste compara os valores dos mesmos repositórios nos dois períodos.</p>
         </article>
       </div>
     </details>
@@ -377,6 +389,28 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
       <p>Openja et al. enumeram doze etiquetas; Gonzalez, Zimmermann e Nagappan citam natural-language-processing como exemplo. As demais escolhas — nlp e dez termos — são decisões deste protocolo.</p>
       <p>Kumar, Vaswani et al., Feuerriegel et al., Ho et al., Lewis et al. e Wang et al. apoiam a interpretação conceitual de termos de IA/ML, mas não forneceram a lista de busca. O artigo 99(2) do Regulamento (UE) 2016/679 estabelece a data de aplicação da GDPR; McNemar, Wilcoxon e Efron apoiam os métodos estatísticos usados. C1–C7 e o PDE Score são operacionalizações do protocolo.</p>
       <p><a href="inputs/reference/literature_methods.md">Ler a bibliografia e a proveniência metodológica</a></p>
+    </div>
+    <div class="bibliography">
+      <h3 data-i18n="bibliographyHeading">Referências bibliográficas</h3>
+      <ol>
+      <li><span>SERPRO</span>. <a href="https://www.serpro.gov.br/lgpd/noticias/lgpd-versao-brasileira-gdpr-dados-pessoais">LGPD: a versão brasileira do regulamento europeu</a>. <cite>Portal de Notícias do Serpro, 2019.</cite></li>
+      <li><span>G. M. Kapitsaki e M. Papoutsoglou</span>. <a href="https://doi.org/10.1016/j.jss.2025.112515">Evolution of repositories and privacy laws: Commit activities in the GDPR and CCPA era</a>. <cite>Journal of Systems and Software, vol. 230, art. 112515, 2025.</cite></li>
+      <li><span>L. Franke, H. Liang, A. Brantly, J. C. Davis e C. Brown</span>. <a href="https://doi.org/10.1145/3639478.3643077">A first look at the General Data Protection Regulation (GDPR) in open-source software</a>. <cite>Proc. 2024 IEEE/ACM 46th Int. Conf. Software Engineering: Companion Proceedings, pp. 268–269, 2024.</cite></li>
+      <li><span>E. D. Canedo et al.</span>. <a href="https://doi.org/10.1007/s00766-022-00382-8">Privacy requirements elicitation: A systematic literature review and perception analysis of IT practitioners</a>. <cite>Requirements Engineering, vol. 28, no. 2, pp. 177–194, 2023.</cite></li>
+      <li><span>S. A. de Chaves e F. B. V. Benitti</span>. <a href="https://doi.org/10.1145/3555776.3577626">Privacy by Design in Software Engineering: An update of a systematic mapping study</a>. <cite>Proc. 38th ACM/SIGAPP Symposium on Applied Computing, pp. 1362–1369, 2023.</cite></li>
+      <li><span>D. A. Cerqueira, R. M. de Mello, J. S. da Costa e G. H. Travassos</span>. <a href="https://doi.org/10.1007/s10664-025-10681-7">Experimental evaluation of a checklist-based inspection technique to verify the compliance of software systems with the Brazilian General Data Protection Law</a>. <cite>Empirical Software Engineering, vol. 30, no. 5, art. 122, 2025.</cite></li>
+      <li><span>D. Gonzalez, T. Zimmermann e N. Nagappan</span>. <a href="https://doi.org/10.1145/3379597.3387473">The state of the ML-universe: 10 years of artificial intelligence and machine learning software development on GitHub</a>. <cite>Proc. 17th Int. Conf. on Mining Software Repositories, pp. 431–442, 2020.</cite></li>
+      <li><span>M. Openja et al.</span>. <a href="https://doi.org/10.1145/3680463">An empirical study of testing machine learning in the wild</a>. <cite>ACM Transactions on Software Engineering and Methodology, vol. 34, no. 1, art. 7, pp. 1–63, 2025.</cite></li>
+      <li><span>P. Kumar</span>. <a href="https://doi.org/10.1007/s10462-024-10888-y">Large language models (LLMs): Survey, technical frameworks, and future challenges</a>. <cite>Artificial Intelligence Review, vol. 57, art. 260, 2024.</cite></li>
+      <li><span>A. Vaswani et al.</span>. <a href="https://papers.nips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">Attention is all you need</a>. <cite>Advances in Neural Information Processing Systems, vol. 30, 2017.</cite></li>
+      <li><span>S. Feuerriegel, J. Hartmann, C. Janiesch e P. Zschech</span>. <a href="https://doi.org/10.1007/s12599-023-00834-7">Generative AI</a>. <cite>Business &amp; Information Systems Engineering, vol. 66, pp. 111–126, 2024.</cite></li>
+      <li><span>J. Ho, A. Jain e P. Abbeel</span>. <a href="https://proceedings.neurips.cc/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html">Denoising diffusion probabilistic models</a>. <cite>Advances in Neural Information Processing Systems, vol. 33, pp. 6840–6851, 2020.</cite></li>
+      <li><span>P. Lewis et al.</span>. <a href="https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html">Retrieval-augmented generation for knowledge-intensive NLP tasks</a>. <cite>Advances in Neural Information Processing Systems, vol. 33, 2020.</cite></li>
+      <li><span>L. Wang et al.</span>. <a href="https://doi.org/10.1007/s11704-024-40231-1">A survey on large language model based autonomous agents</a>. <cite>Frontiers of Computer Science, vol. 18, art. 186345, 2024.</cite></li>
+      <li><span>D. P. do Nascimento</span>. <a href="https://github.com/diegopn/github-ai-ml-privacy-documentation-gdpr">GitHub AI/ML Privacy Documentation GDPR</a>. <cite>GitHub repository, 2026.</cite></li>
+      <li><span>Q. McNemar</span>. <a href="https://doi.org/10.1007/BF02295996">Note on the sampling error of the difference between correlated proportions or percentages</a>. <cite>Psychometrika, vol. 12, no. 2, pp. 153–157, 1947.</cite></li>
+      <li><span>F. Wilcoxon</span>. <a href="https://doi.org/10.2307/3001968">Individual comparisons by ranking methods</a>. <cite>Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, 1945.</cite></li>
+      </ol>
     </div>
   </div>
 </section>
