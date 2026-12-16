@@ -21,40 +21,40 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
 
 ::: {.hero-aside}
 <div class="hero-visual" role="img" data-i18n-aria-label="heroVisualAlt" aria-label="Representação da comparação de documentação entre dois snapshots">
-  <div class="visual-topline" aria-hidden="true">
-    <span data-i18n="visualProjectTag">REPOSITÓRIO · HISTÓRICO</span>
-    <span data-i18n="visualSnapshots">2 SNAPSHOTS</span>
-  </div>
-  <div class="snapshot-row" aria-hidden="true">
-    <div class="snapshot-card snapshot-card--pre">
-      <span class="snapshot-label" data-i18n="snapshotPre">PRÉ-GDPR</span>
-      <div class="document-skeleton">
-        <span class="doc-line doc-line--wide"></span>
-        <span class="doc-line doc-line--short"></span>
-        <span class="doc-highlight"></span>
-        <span class="doc-line"></span>
-        <span class="doc-line doc-line--medium"></span>
-      </div>
-      <span class="snapshot-date" data-i18n-template="hero-pre-date">{preDate}</span>
-    </div>
-    <span class="snapshot-arrow">→</span>
-    <div class="snapshot-card snapshot-card--post">
-      <span class="snapshot-label" data-i18n="snapshotPost">PÓS-GDPR</span>
-      <div class="document-skeleton">
-        <span class="doc-line doc-line--wide"></span>
-        <span class="doc-line doc-line--medium"></span>
-        <span class="doc-highlight doc-highlight--post"></span>
-        <span class="doc-line"></span>
-        <span class="doc-line doc-line--short"></span>
-      </div>
-      <span class="snapshot-date" data-i18n-template="hero-post-date">{postDate}</span>
-    </div>
-  </div>
-  <div class="visual-evidence">
-    <span class="evidence-label" data-i18n="heroCompareLabel">EVIDÊNCIA DOCUMENTAL · D1</span>
-    <strong data-i18n-template="hero-comparison">{preD1} → {postD1}</strong>
-    <span data-i18n-template="hero-pairs">{pairs} pares completos · 2 snapshots</span>
-  </div>
+<div class="visual-topline" aria-hidden="true">
+<span data-i18n="visualProjectTag">REPOSITÓRIO · HISTÓRICO</span>
+<span data-i18n="visualSnapshots">2 SNAPSHOTS</span>
+</div>
+<div class="snapshot-row" aria-hidden="true">
+<div class="snapshot-card snapshot-card--pre">
+<span class="snapshot-label" data-i18n="snapshotPre">PRÉ-GDPR</span>
+<div class="document-skeleton">
+<span class="doc-line doc-line--wide"></span>
+<span class="doc-line doc-line--short"></span>
+<span class="doc-highlight"></span>
+<span class="doc-line"></span>
+<span class="doc-line doc-line--medium"></span>
+</div>
+<span class="snapshot-date" data-i18n-template="hero-pre-date">{preDate}</span>
+</div>
+<span class="snapshot-arrow">→</span>
+<div class="snapshot-card snapshot-card--post">
+<span class="snapshot-label" data-i18n="snapshotPost">PÓS-GDPR</span>
+<div class="document-skeleton">
+<span class="doc-line doc-line--wide"></span>
+<span class="doc-line doc-line--medium"></span>
+<span class="doc-highlight doc-highlight--post"></span>
+<span class="doc-line"></span>
+<span class="doc-line doc-line--short"></span>
+</div>
+<span class="snapshot-date" data-i18n-template="hero-post-date">{postDate}</span>
+</div>
+</div>
+<div class="visual-evidence">
+<span class="evidence-label" data-i18n="heroCompareLabel">EVIDÊNCIA DOCUMENTAL · D1</span>
+<strong data-i18n-template="hero-comparison">{preD1} → {postD1}</strong>
+<span data-i18n-template="hero-pairs">{pairs} pares completos · 2 snapshots</span>
+</div>
 </div>
 <p class="hero-visual-caption" data-i18n="heroVisualCaption">Os mesmos projetos, observados antes e depois do início de vigência do GDPR.</p>
 :::
@@ -122,8 +122,8 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
   <div class="flow-node flow-node--frozen" role="listitem" data-i18n="flow-frozen">Amostra congelada</div>
   <div class="flow-connector flow-connector--branch" aria-hidden="true"></div>
   <div class="flow-branch" role="list">
-    <div class="flow-node flow-node--snapshot" role="listitem" data-i18n-template="flow-pre-snapshot">Snapshot pré-GDPR · até {preDate}</div>
-    <div class="flow-node flow-node--snapshot" role="listitem" data-i18n-template="flow-post-snapshot">Snapshot pós-GDPR · até {postDate}</div>
+<div class="flow-node flow-node--snapshot" role="listitem" data-i18n-template="flow-pre-snapshot">Snapshot pré-GDPR · até {preDate}</div>
+<div class="flow-node flow-node--snapshot" role="listitem" data-i18n-template="flow-post-snapshot">Snapshot pós-GDPR · até {postDate}</div>
   </div>
   <div class="flow-connector" aria-hidden="true"></div>
   <div class="flow-node" role="listitem" data-i18n="flow-classification">Classificação C1–C7 e D1 em cada snapshot</div>
