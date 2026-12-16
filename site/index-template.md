@@ -161,7 +161,7 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
     <p class="section-index" data-i18n="resultsEyebrow">03 · O que apareceu</p>
     <div class="research-section-heading">
       <h2 data-i18n="resultsHeading">A documentação ficou mais visível, mas continuou rara na amostra</h2>
-      <p data-i18n-template="results-lead">O indicador D1 apareceu em {preD1} repositórios antes e em {postD1} depois. São {gains} repositórios a mais no retrato final, entre os mesmos {pairs} pares completos; a proporção final foi de {postProportion}.</p>
+      <p data-i18n-template="results-lead">O indicador D1 apareceu em {preD1} repositórios antes e em {postD1} depois. Entre os mesmos {pairs} pares completos, a proporção final foi de {postProportion}.</p>
     </div>
 
     <div class="research-results-grid">

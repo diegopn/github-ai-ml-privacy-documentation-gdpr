@@ -43,8 +43,8 @@
   <path d="M790 412h58v14h-58z" fill="#a77be1"/>
   <path d="M790 436h32v14h-32z" fill="#2948c7"/>
   <rect x="737" y="480" width="132" height="44" rx="22" fill="#fff" stroke="#ced8e8" stroke-width="2"/>
-  <text x="803" y="508" text-anchor="middle" fill="#20398d" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="700">473 × 2</text>
+  <text x="803" y="508" text-anchor="middle" fill="#20398d" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="700">N × 2</text>
   <text x="196" y="475" text-anchor="middle" fill="#fff" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="700">1:1</text>
-  <text x="426" y="184" text-anchor="middle" fill="#20398d" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700">2018</text>
-  <text x="426" y="369" text-anchor="middle" fill="#20398d" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700">2026</text>
+  <text x="426" y="184" text-anchor="middle" fill="#20398d" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700">T1</text>
+  <text x="426" y="369" text-anchor="middle" fill="#20398d" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="700">T2</text>
 </svg>

@@ -116,7 +116,7 @@
     "design-text": "The study compares the same repositories in two snapshots: the last version up to {preDate} and up to {postDate}. The unit of analysis is a public AI/ML repository.",
     "partition-text": "When a query exceeds {searchLimit} results, the selector partitions the creation-date range and records the partitions and pages in the manifest.",
     "statistics-text": "The exact two-sided McNemar test is used for D1 and the exact paired Wilcoxon test for the PDE Score, with α={alpha}.",
-    "results-lead": "D1 appeared in {preD1} repositories before and {postD1} after. There were {gains} more repositories in the final snapshot among the same {pairs} complete pairs; the final proportion was {postProportion}.",
+    "results-lead": "D1 appeared in {preD1} repositories before and {postD1} after. Among the same {pairs} complete pairs, the final proportion was {postProportion}.",
     "result-change-note": "Of {pairs} pairs, {increased} had a higher PDE Score, {decreased} had a lower score, and {unchanged} did not change. The median changed from {preMedian} to {postMedian}.",
     "flow-discovery": "Search public repositories associated with {topics} AI/ML topics and split queries that exceed {searchLimit} results.",
     "flow-selection": "Apply the protocol criteria and freeze the sample: {selected} selected, {excluded} incomplete pair excluded.",

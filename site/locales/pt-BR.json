@@ -116,7 +116,7 @@
     "design-text": "O estudo compara os mesmos repositórios em dois snapshots: a última versão até {preDate} e a última versão até {postDate}. A unidade de análise é o repositório público de IA/ML.",
     "partition-text": "Quando uma consulta excede {searchLimit} resultados, o seletor divide o intervalo de criação e registra partições e páginas no manifesto.",
     "statistics-text": "McNemar exato bicaudal para D1 e Wilcoxon pareado exato bicaudal para o PDE Score, com α={alpha}.",
-    "results-lead": "D1 apareceu em {preD1} repositórios antes e em {postD1} depois. São {gains} repositórios a mais no retrato final, entre os mesmos {pairs} pares completos; a proporção final foi de {postProportion}.",
+    "results-lead": "D1 apareceu em {preD1} repositórios antes e em {postD1} depois. Entre os mesmos {pairs} pares completos, a proporção final foi de {postProportion}.",
     "result-change-note": "Dos {pairs} pares, {increased} tiveram aumento, {decreased} redução e {unchanged} não mudaram no PDE Score. A mediana passou de {preMedian} para {postMedian}.",
     "flow-discovery": "Buscar repositórios públicos associados a {topics} tópicos de IA/ML e particionar consultas que excedam {searchLimit} resultados.",
     "flow-selection": "Aplicar os critérios do protocolo e congelar a amostra: {selected} selecionados, {excluded} par incompleto excluído.",
