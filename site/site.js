@@ -43,9 +43,9 @@
   function loadLocale(language) {
     if (locales.has(language)) return Promise.resolve(locales.get(language));
     if (!localeRequests.has(language)) {
-      const url = new URL(`site/locales/${language}.json`, document.baseURI);
+      const url = new URL("site/locales/" + language + ".json", document.baseURI);
       localeRequests.set(language, fetch(url).then((response) => {
-        if (!response.ok) throw new Error(`Falha ao carregar ${language}: HTTP ${response.status}`);
+        if (!response.ok) throw new Error("Falha ao carregar " + language + ": HTTP " + response.status);
         return response.json();
       }).then((copy) => {
         locales.set(language, copy);
@@ -55,54 +55,87 @@
     return localeRequests.get(language);
   }
 
-  function formatNumber(value, digits = 0, language = currentLanguage()) {
-    return new Intl.NumberFormat(language, {
-      minimumFractionDigits: digits,
-      maximumFractionDigits: digits
-    }).format(Number(value || 0));
+  function formatNumber(value, digits, language) {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return "—";
+    return new Intl.NumberFormat(language || currentLanguage(), {
+      minimumFractionDigits: digits || 0,
+      maximumFractionDigits: digits || 0
+    }).format(numeric);
   }
 
-  function formatP(value, language = currentLanguage()) {
+  function formatPercent(value, language) {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return "—";
+    return new Intl.NumberFormat(language || currentLanguage(), {
+      style: "percent",
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1
+    }).format(numeric);
+  }
+
+  function formatP(value, language) {
     const numeric = Number(value);
     if (!Number.isFinite(numeric)) return "—";
     if (numeric > 0 && numeric < 0.001) {
-      return new Intl.NumberFormat(language, {
+      return new Intl.NumberFormat(language || currentLanguage(), {
         notation: "scientific",
         maximumSignificantDigits: 3
       }).format(numeric);
     }
-    return new Intl.NumberFormat(language, {
+    return new Intl.NumberFormat(language || currentLanguage(), {
       minimumFractionDigits: 6,
       maximumFractionDigits: 6
     }).format(numeric);
+  }
+
+  function formatDate(value, language) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return new Intl.DateTimeFormat(language || currentLanguage(), {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(date);
   }
 
   function renderTemplate(key, copy, language) {
     const d = data();
     const values = {
       topics: formatNumber(d.topic_count, 0, language),
+      manifestUrl: d.selection_audit_url || "",
+      searchLimit: formatNumber(d.search_limit, 0, language),
+      stars: formatNumber(d.min_stars, 0, language),
+      issues: formatNumber(d.min_issues, 0, language),
+      activityMonths: formatNumber(d.min_activity_months, 0, language),
+      alpha: formatNumber(d.alpha, 2, language),
       selected: formatNumber(d.selected_repositories, 0, language),
       excluded: formatNumber(d.excluded_repositories, 0, language),
       preD1: formatNumber(d.pre_d1, 0, language),
       postD1: formatNumber(d.post_d1, 0, language),
+      preProportion: formatPercent(d.pre_proportion, language),
+      postProportion: formatPercent(d.post_proportion, language),
       pairs: formatNumber(d.complete_pairs, 0, language),
+      preDate: formatDate(d.pre_until, language),
+      postDate: formatDate(d.post_until, language),
+      gdprDate: formatDate(d.gdpr_date, language),
       preScore: formatNumber(d.pre_score, 3, language),
       postScore: formatNumber(d.post_score, 3, language),
+      preMedian: formatNumber(d.pre_median, 3, language),
+      postMedian: formatNumber(d.post_median, 3, language),
+      increased: formatNumber(d.increased, 0, language),
+      decreased: formatNumber(d.decreased, 0, language),
+      unchanged: formatNumber(d.unchanged, 0, language),
       mcnemar: formatP(d.mcnemar_p, language),
       wilcoxon: formatP(d.wilcoxon_p, language)
     };
     if (key === "selection-manifest") {
       key = d.selection_audit_available ? "selection-manifest-available" : "selection-manifest-pending";
     }
-    const template = copy.templates[key] || "";
+    const template = copy.templates[key] || copy[key] || "";
     return template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name) => values[name] ?? match);
-  }
-
-  function setText(selector, value, html = true) {
-    document.querySelectorAll(selector).forEach((element) => {
-      if (html) element.innerHTML = value;
-      else element.textContent = value;
-    });
   }
 
   function applyCopy(copy, language) {
@@ -114,51 +147,62 @@
       if (value) element.innerHTML = value;
     });
 
-    setText("#title-block-header .title", copy.title, false);
-    setText("#title-block-header .subtitle", copy.subtitle, false);
-    document.documentElement.style.setProperty("--brand-tagline", JSON.stringify(copy.brandTagline));
-    setText("#hero-note", copy.heroNote);
-    setText("#visao-geral h2", copy.overview, false);
-    setText("#perguntas-hipoteses h2", copy.researchQuestions, false);
-    setText("#resultado-principal h2", copy.mainResult, false);
-    setText("#cobertura-vocabulario h2", copy.vocabularyCoverage, false);
-    setText("#resultados h2", copy.detailedResults, false);
-    setText("#dados h2", copy.collectedData, false);
-    setText("#metodologia h2", copy.methodology, false);
-    setText("#reproducao h2", copy.reproduction, false);
-    setText("#referencias-metodologicas h2", copy.methodologicalReferences, false);
-
-    const metricLabels = [copy.finalAnalyzedRepositories, copy.postD1, copy.postScore];
-    document.querySelectorAll("#visao-geral .metric-card p").forEach((element, index) => {
-      if (metricLabels[index]) element.textContent = metricLabels[index];
-    });
-
-    const headings = {
-      "#resultados h3:nth-of-type(1)": copy.documentaryPresence,
-      "#resultados h3:nth-of-type(2)": copy.pdeScore,
-      "#resultados h3:nth-of-type(3)": copy.criteriaFrequency,
-      "#resultados h3:nth-of-type(4)": copy.transitions,
-      "#amostra-final-analisada > h3": copy.sample,
-      "#arquivos-para-inspeção > h3": copy.inspectionFiles,
-      "#metodologia h3:nth-of-type(1)": copy.design,
-      "#metodologia h3:nth-of-type(2)": copy.sampleSelection,
-      "#metodologia h3:nth-of-type(3)": copy.documentationCriteria,
-      "#metodologia h3:nth-of-type(4)": copy.statistics,
-      "#reproducao h3:nth-of-type(1)": copy.requirements,
-      "#reproducao h3:nth-of-type(2)": copy.completePipeline,
-      "#reproducao h3:nth-of-type(3)": copy.artifacts
-    };
-    Object.entries(headings).forEach(([selector, value]) => setText(selector, value, false));
-
     document.querySelectorAll("[data-i18n-template]").forEach((element) => {
       element.innerHTML = renderTemplate(element.dataset.i18nTemplate, copy, language);
+    });
+
+    document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+      const value = copy[element.dataset.i18nAlt];
+      if (value) element.setAttribute("alt", value);
+    });
+
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+      const value = copy[element.dataset.i18nAriaLabel];
+      if (value) element.setAttribute("aria-label", value);
+    });
+
+    document.documentElement.style.setProperty("--brand-tagline", JSON.stringify(copy.brandTagline));
+    const brand = document.querySelector("#quarto-header .navbar-brand");
+    if (brand) {
+      brand.textContent = copy.brandTitle;
+      brand.href = "#inicio";
+      brand.setAttribute("aria-label", copy.brandTitle);
+    }
+
+    const navCopy = {
+      inicio: "navHome",
+      pergunta: "navQuestion",
+      metodologia: "navMethodology",
+      resultados: "navResults",
+      limites: "navLimits",
+      "dados-e-reproducao": "navDataReproduction",
+      fontes: "navSources"
+    };
+    document.querySelectorAll("#quarto-header .navbar-nav .nav-link").forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (href.includes("github.com")) {
+        link.setAttribute("aria-label", copy.navGithub);
+        link.setAttribute("title", copy.navGithub);
+        return;
+      }
+      const fragment = href.includes("#") ? href.slice(href.lastIndexOf("#") + 1) : "";
+      const key = navCopy[fragment];
+      if (key && copy[key]) link.textContent = copy[key];
+    });
+
+    document.querySelectorAll(".nav-footer-left").forEach((element) => {
+      element.textContent = copy.footerLeft;
+    });
+    document.querySelectorAll(".nav-footer-right").forEach((element) => {
+      element.textContent = copy.footerRight;
     });
 
     document.querySelectorAll("table caption, table th, table td:first-child").forEach((element) => {
       const key = element.dataset.i18nKey || element.textContent.trim();
       element.dataset.i18nKey = key;
-      if (copy.tableLabels[key]) element.textContent = copy.tableLabels[key];
+      if (copy.tableLabels && copy.tableLabels[key]) element.textContent = copy.tableLabels[key];
     });
+
     const pValues = {
       "p exato de McNemar bicaudal": data().mcnemar_p,
       "p exato de Wilcoxon bicaudal": data().wilcoxon_p
@@ -170,46 +214,14 @@
       }
     });
 
-    setText("#TOC #toc-title", copy.toc, false);
-    const tocLabels = {
-      "#visao-geral": copy.overview,
-      "#perguntas-hipoteses": copy.researchQuestions,
-      "#resultado-principal": copy.mainResult,
-      "#cobertura-vocabulario": copy.vocabularyCoverage,
-      "#resultados": copy.detailedResults,
-      "#dados": copy.collectedData,
-      "#metodologia": copy.methodology,
-      "#reproducao": copy.reproduction,
-      "#referencias-metodologicas": copy.methodologicalReferences
-    };
-    document.querySelectorAll("#TOC a").forEach((link) => {
-      const hash = new URL(link.href, document.baseURI).hash;
-      if (tocLabels[hash]) link.textContent = tocLabels[hash];
-    });
-
-    setText(".nav-footer-left", copy.footerLeft, false);
-    setText(".nav-footer-right", copy.footerRight, false);
-    const nav = [
-      ["#perguntas-hipoteses", copy.researchQuestions],
-      ["#resultados", copy.navResults], ["#dados", copy.navData],
-      ["#metodologia", copy.navMethodology], ["#reproducao", copy.navReproduction]
-    ];
-    document.querySelectorAll("#quarto-header .nav-link").forEach((link, index) => {
-      const href = link.getAttribute("href") || "";
-      if (index === 0 || href.endsWith("index.qmd") || href.endsWith("index.html") || href === "./") {
-        link.textContent = copy.navHome;
-      }
-      nav.forEach(([fragment, label]) => {
-        if (href.includes(fragment)) link.textContent = label;
-      });
-    });
-
     document.querySelectorAll("[data-language-choice]").forEach((button) => {
       const choice = button.dataset.languageChoice;
       button.classList.toggle("is-active", choice === language);
       button.setAttribute("aria-pressed", String(choice === language));
       button.setAttribute("aria-label", copy.languageButton.replace("{language}", copy.languageNames[choice]));
+      button.setAttribute("title", copy.languageNames[choice]);
     });
+
     const controls = document.querySelector(".site-controls");
     if (controls) {
       controls.setAttribute("aria-label", copy.controlGroup);
@@ -223,7 +235,7 @@
     return copy.themeButton.replace("{theme}", theme);
   }
 
-  function applyTheme(preference, persist = true) {
+  function applyTheme(preference, persist) {
     const theme = resolvedTheme(preference);
     document.documentElement.dataset.themePreference = preference;
     document.documentElement.dataset.theme = theme;
@@ -238,17 +250,17 @@
       }
       button.dataset.themePreference = preference;
     }
-    if (persist) {
+    if (persist !== false) {
       try { localStorage.setItem(THEME_KEY, preference); } catch {}
     }
   }
 
-  async function applyLanguage(language, persist = true) {
+  async function applyLanguage(language, persist) {
     const next = LANGUAGES.includes(language) ? language : "pt-BR";
     const copy = await loadLocale(next);
     applyCopy(copy, next);
     applyTheme(document.documentElement.dataset.themePreference || preferredTheme(), false);
-    if (persist) {
+    if (persist !== false) {
       try { localStorage.setItem(LANGUAGE_KEY, next); } catch {}
     }
   }
@@ -261,11 +273,12 @@
     const controls = document.createElement("div");
     controls.className = "site-controls";
     controls.setAttribute("role", "group");
-    controls.innerHTML = `
-      <span class="site-control-label" data-control-label="language"></span>
-      <button type="button" class="site-language" data-language-choice="pt-BR">PT</button>
-      <button type="button" class="site-language" data-language-choice="en-US">EN</button>
-      <button type="button" class="site-theme-toggle" data-theme-toggle>☀</button>`;
+    controls.innerHTML = [
+      '<span class="site-control-label" data-control-label="language"></span>',
+      '<button type="button" class="site-language" data-language-choice="pt-BR">PT</button>',
+      '<button type="button" class="site-language" data-language-choice="en-US">EN</button>',
+      '<button type="button" class="site-theme-toggle" data-theme-toggle>☀</button>'
+    ].join("");
     host.appendChild(controls);
     controls.querySelectorAll("[data-language-choice]").forEach((button) => {
       button.addEventListener("click", () => { void applyLanguage(button.dataset.languageChoice); });
@@ -277,15 +290,9 @@
     });
   }
 
-  function setNavigationTargets() {
-    const brandLink = document.querySelector("#quarto-header .navbar-brand");
-    if (brandLink) brandLink.href = "https://diegopn.github.io/";
-    const homeLink = document.querySelector("#quarto-header .navbar-nav .nav-link");
-    if (homeLink) homeLink.setAttribute("href", "#title-block-header");
-  }
-
   async function init() {
-    setNavigationTargets();
+    const brand = document.querySelector("#quarto-header .navbar-brand");
+    if (brand) brand.href = "#inicio";
     addControls();
     try {
       await applyLanguage(preferredLanguage(), false);
@@ -303,6 +310,9 @@
     });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { void init(); });
-  else void init();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { void init(); });
+  } else {
+    void init();
+  }
 })();
