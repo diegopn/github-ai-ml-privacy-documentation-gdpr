@@ -11,7 +11,7 @@ execute:
   echo: false
 
 website:
-  title: "Diego Pereira"
+  title: "Pesquisa de documentação de privacidade"
   site-url: https://diegopn.github.io/github-ai-ml-privacy-documentation-gdpr/
   favicon: site/favicon.png
   search: false
@@ -20,25 +20,27 @@ website:
     pinned: true
     collapse: true
     left:
-      - href: "#title-block-header"
+      - href: "index.qmd#inicio"
         text: Início
-      - href: index.qmd#perguntas-hipoteses
-        text: Perguntas e hipóteses
-      - href: index.qmd#resultados
-        text: Resultados
-      - href: index.qmd#dados
-        text: Dados coletados
-      - href: index.qmd#metodologia
+      - href: "index.qmd#pergunta"
+        text: Pergunta
+      - href: "index.qmd#metodologia"
         text: Metodologia
-      - href: index.qmd#reproducao
-        text: Reprodução
+      - href: "index.qmd#resultados"
+        text: Resultados
+      - href: "index.qmd#limites"
+        text: Limites
+      - href: "index.qmd#dados-e-reproducao"
+        text: Dados e reprodução
+      - href: "index.qmd#fontes"
+        text: Fontes
     right:
       - icon: github
         href: https://github.com/diegopn/github-ai-ml-privacy-documentation-gdpr
         aria-label: GitHub
   page-footer:
-    left: "Diego Pereira do Nascimento · Pesquisa, tecnologia e liderança"
-    right: "Experimento de documentação de privacidade · Licença MIT"
+    left: "Experimento de documentação de privacidade · IA/ML"
+    right: "Código e materiais sob licença MIT"
 
 format:
   html:
@@ -46,7 +48,7 @@ format:
     body-classes: page-shell
     theme: cosmo
     css: site/styles.css
-    toc: true
+    toc: false
     page-layout: full
     smooth-scroll: true
     embed-resources: true

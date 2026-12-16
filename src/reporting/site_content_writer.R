@@ -86,6 +86,7 @@ SiteContentWriter <- R6::R6Class(
     },
     format_score = function(value) formatC(as.numeric(value), format = "f", digits = 3L, decimal.mark = ","),
     metric_values = function(stats, topics, audit_available) {
+      selection <- private$config$selection_settings()
       r1 <- stats$rq1_mcnemar
       r2 <- stats$rq2_wilcoxon
       w <- r2$wilcoxon_signed_rank_exact
@@ -93,9 +94,18 @@ SiteContentWriter <- R6::R6Class(
         topic_count = length(topics), complete_pairs = as.integer(stats$complete_pairs),
         selected_repositories = as.integer(stats$total_input_rows), excluded_repositories = as.integer(stats$incomplete_pairs),
         pre_d1 = as.integer(r1$pre_ones), post_d1 = as.integer(r1$post_ones),
+        pre_proportion = as.numeric(r1$pre_proportion), post_proportion = as.numeric(r1$post_proportion),
         pre_score = as.numeric(r2$pre_mean), post_score = as.numeric(r2$post_mean),
+        pre_median = as.numeric(r2$pre_median), post_median = as.numeric(r2$post_median),
+        increased = as.integer(r2$increased), decreased = as.integer(r2$decreased), unchanged = as.integer(r2$unchanged),
         mcnemar_p = as.numeric(r1$exact_mcnemar_p_two_sided), wilcoxon_p = as.numeric(w$p_two_sided_exact),
-        selection_audit_available = audit_available
+        selection_audit_available = audit_available,
+        selection_audit_url = private$artifact_url(private$store$audit_path()),
+        search_limit = as.integer(selection$max_results_per_query),
+        pre_until = stats$pre_until, post_until = stats$post_until, gdpr_date = selection$gdpr_date,
+        min_stars = as.integer(stats$selection_min_stars), min_issues = as.integer(stats$selection_min_issues),
+        min_activity_months = as.numeric(stats$selection_min_activity_months),
+        alpha = as.numeric(stats$significance_level)
       )
       c(list(
         site_data = paste0("<script>window.privacySiteData=",
