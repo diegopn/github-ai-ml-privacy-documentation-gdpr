@@ -127,20 +127,69 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
       <p data-i18n="completePairsWhyText">Sem os dois snapshots íntegros, não é possível observar a mudança daquele mesmo projeto. Por isso, o par incompleto não entra nos testes pareados.</p>
     </div>
 
-    <details class="method-details-disclosure">
-      <summary data-i18n="methodDetailsSummary">Detalhes do protocolo e da análise</summary>
-      <div class="method-details">
+    <div class="method-visual-grid">
         <article class="method-card">
           <h3 data-i18n="design">Desenho</h3>
           <p data-i18n-template="design-text">O estudo compara os mesmos repositórios em dois snapshots históricos: até {preDate} e até {postDate}. A unidade de análise é o repositório público de IA/ML.</p>
-          <div class="method-design-visual">
-            <div class="method-repository" data-i18n="designVisualRepository">Mesmo repositório</div>
-            <div class="method-snapshots">
-              <div><span class="method-document" aria-hidden="true"></span><strong data-i18n="designVisualPre">Snapshot pré-GDPR</strong><small data-i18n-template="chart-pre-label">Até {preDate}</small></div>
-              <div><span class="method-document" aria-hidden="true"></span><strong data-i18n="designVisualPost">Snapshot pós-GDPR</strong><small data-i18n-template="chart-post-label">Até {postDate}</small></div>
-            </div>
-          </div>
+          <figure class="method-figure">
+            <svg class="method-figure-svg" viewBox="0 0 520 164" aria-hidden="true" focusable="false">
+              <g class="diagram-lines" fill="none" stroke-width="2">
+                <path d="M260 54v23H126v19 M260 77h134v19"/>
+              </g>
+              <g class="diagram-box">
+                <rect x="223" y="8" width="74" height="46" rx="7"/>
+                <rect x="92" y="96" width="68" height="60" rx="6"/>
+                <rect x="360" y="96" width="68" height="60" rx="6"/>
+              </g>
+              <g class="diagram-icon" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M240 25h15l5 5h20v15h-40z"/>
+                <path d="M109 107h21l12 12v25h-33z M130 107v12h12 M116 127h19 M116 135h14"/>
+                <path d="M377 107h21l12 12v25h-33z M398 107v12h12 M384 127h19 M384 135h14"/>
+              </g>
+              <g class="diagram-dot"><circle cx="260" cy="77" r="4"/><circle cx="126" cy="96" r="4"/><circle cx="394" cy="96" r="4"/></g>
+            </svg>
+            <figcaption>
+              <strong class="method-figure-label" data-i18n="designVisualRepository">Mesmo repositório</strong>
+              <div class="method-figure-pair">
+                <div><strong data-i18n="designVisualPre">Snapshot pré-GDPR</strong><small data-i18n-template="chart-pre-label">Até {preDate}</small></div>
+                <div><strong data-i18n="designVisualPost">Snapshot pós-GDPR</strong><small data-i18n-template="chart-post-label">Até {postDate}</small></div>
+              </div>
+            </figcaption>
+          </figure>
         </article>
+        <article class="method-card">
+          <h3 data-i18n="statistics">Estatística</h3>
+          <p data-i18n-template="statistics-text">McNemar exato para D1 e Wilcoxon pareado exato para o PDE Score, com α={alpha}.</p>
+          <p class="method-footnote" data-i18n="statisticsDetail">O teste de Wilcoxon exclui diferenças zero e usa postos médios em empates. Os testes são bicaudais.</p>
+          <figure class="method-figure">
+            <svg class="method-figure-svg" viewBox="0 0 520 164" aria-hidden="true" focusable="false">
+              <g class="diagram-box">
+                <rect x="12" y="8" width="496" height="65" rx="7"/>
+                <rect x="12" y="89" width="496" height="65" rx="7"/>
+              </g>
+              <g class="diagram-text" font-size="15" font-weight="600" text-anchor="middle">
+                <text x="52" y="46">D1</text><text x="52" y="127">PDE</text>
+                <text x="125" y="46">0</text><text x="169" y="46">1</text>
+                <text x="111" y="127">0</text><text x="137" y="127">1</text><text x="163" y="127">2</text><text x="189" y="127">3</text>
+                <text x="215" y="127">4</text><text x="241" y="127">5</text><text x="267" y="127">6</text><text x="293" y="127">7</text>
+                <text x="423" y="46">McNemar</text><text x="423" y="127">Wilcoxon</text>
+              </g>
+              <g class="diagram-lines" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="108" y="20" width="34" height="37" rx="5"/><rect x="152" y="20" width="34" height="37" rx="5"/>
+                <path d="M111 136h182 M111 133v6 M137 133v6 M163 133v6 M189 133v6 M215 133v6 M241 133v6 M267 133v6 M293 133v6"/>
+                <path d="M205 40h119l-8-7m8 7-8 7 M312 121h34l-8-7m8 7-8 7"/>
+                <rect x="356" y="20" width="134" height="37" rx="5"/><rect x="356" y="101" width="134" height="37" rx="5"/>
+              </g>
+            </svg>
+            <figcaption data-i18n="statisticsVisualCaption">Cada teste compara os valores dos mesmos repositórios nos dois períodos.</figcaption>
+          </figure>
+        </article>
+    </div>
+
+    <details class="method-details-disclosure">
+      <summary data-i18n="methodDetailsSummary">Detalhes do protocolo e da análise</summary>
+      <div class="method-details">
+
         <article class="method-card">
           <h3 data-i18n="sampleSelection">Seleção da amostra</h3>
           <p data-i18n-template="selection-description">O seletor consulta {topics} tópicos configurados no projeto e aplica os critérios de elegibilidade.</p>
@@ -153,16 +202,7 @@ subtitle: "Documentação pública de projetos observada em dois snapshots hist�
           <div data-i18n="criteriaList"><ol><li>dados pessoais;</li><li>finalidade do tratamento;</li><li>base legal;</li><li>direitos dos titulares;</li><li>retenção ou exclusão;</li><li>compartilhamento ou transferência;</li><li>proteção contra acesso não autorizado.</li></ol></div>
           <p class="method-footnote" data-i18n="documentationNegative">Menções isoladas, bibliografia, testes, exemplos, dependências e listas de links não bastam para marcar um critério.</p>
         </article>
-        <article class="method-card">
-          <h3 data-i18n="statistics">Estatística</h3>
-          <p data-i18n-template="statistics-text">McNemar exato para D1 e Wilcoxon pareado exato para o PDE Score, com α={alpha}.</p>
-          <p class="method-footnote" data-i18n="statisticsDetail">O teste de Wilcoxon exclui diferenças zero e usa postos médios em empates. Os testes são bicaudais.</p>
-          <div class="method-stat-visual">
-            <div><strong>D1</strong><span>0 / 1</span><span aria-hidden="true">→</span><b>McNemar</b></div>
-            <div><strong>PDE Score</strong><span>0–7</span><span aria-hidden="true">→</span><b>Wilcoxon</b></div>
-          </div>
-          <p class="method-footnote" data-i18n="statisticsVisualCaption">Cada teste compara os valores dos mesmos repositórios nos dois períodos.</p>
-        </article>
+
       </div>
     </details>
   </div>
